@@ -1,6 +1,5 @@
-# Ceph Manual Deployment
 Tested in ubuntu 16.04
-## Ceph cluster
+# Ceph cluster
 
 <br>ceph-admin 
 <br>	|_________ node1: mon1, osd0, osd1, osd3
@@ -17,8 +16,8 @@ Tested in ubuntu 16.04
 <br>node3               10.10.2.102
 
 Note : Multiple OSD in one physical hardisk will decrease the performance
-## Building a Cluster
-### 1. Installing ceph
+# Building a Cluster
+## 1. Installing ceph
 
 set up your own proxy (apt proxy, wget proxy, etc)
 
@@ -43,7 +42,7 @@ in case you need to uninstall it:
 sudo apt purge ceph-common && sudo apt autoremove
 ```
 
-### 2. Create a initial monitor
+## 2. Create a initial monitor
 1.Create a Ceph configuration file. By default, Ceph uses ceph.conf, where ceph reflects the cluster name.
 ```
 sudo nano /etc/ceph/ceph.conf
@@ -146,7 +145,7 @@ data:
 
 Note : the most common failure in running monitor may occour because of keyring permission. therefore each component can't communicate each other based on cephx configuration.
 
-### 3. Create Ceph-mgr
+## 3. Create Ceph-mgr
 Create ceph-mgr beside of your monitor node. First, create an authentication key for your daemon:
 ```
 ceph auth get-or-create mgr.$name mon 'allow profile mgr' osd 'allow *' mds 'allow *'
@@ -163,7 +162,7 @@ Start the ceph-mgr daemon:
 ceph-mgr -i $name
 ```
 
-### 4. Create osd
+## 4. Create osd
 add a new osd
 ```
 sudo ceph-disk prepare --cluster ceph --cluster-uuid a93586b1-4423-45b8-8ab7-c5cf0036b258 --fs-type ext4 /dev/hdd1
@@ -173,7 +172,7 @@ activate the osd
 sudo ceph-disk activate /dev/hdd1
 ```
 
-### 5. Adding MDS
+## 5. Adding MDS
 1.Create the mds data directory
 ```
 mkdir -p /var/lib/ceph/mds/{cluster-name}-{id}
@@ -204,5 +203,3 @@ ceph-mds --cluster {cluster-name} -i {id} -m {mon-hostname}:{mon-port} [-f]
 ```
 service ceph start
 ```
-
-
