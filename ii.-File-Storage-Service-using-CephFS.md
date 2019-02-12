@@ -40,10 +40,26 @@ Refer to Pools to learn more about managing pools. For example, to create two po
 sudo ceph osd pool create cephfs_data <pg_num>
 sudo ceph osd pool create cephfs_metadata <pg_num>
 ```
-Note : Replicated and Erasure Coding both can be implemented for data pools, while Metadata Pool can only use Replicated method.
+Note : Replicated and Erasure Coding both can be implemented for data pools, while Metadata Pool can only use Replicated method. In order to use Erasure Coded pools as CephFS data pools, enable overwriting function, which is done as follows:
+```
+ceph osd pool set cephfs_data allow_ec_overwrites true
+```
 
 ## 3. Creating the File System
 Once the pools are created, you may enable the filesystem using the fs new command:
 ```
 sudo ceph fs new <fs_name> <metadata> <data>
+```
+Once a filesystem has been created, your MDS(s) will be able to enter an active state. For example, in a single MDS system:
+```
+ceph mds stat
+cephfs-1/1/1 up {0=a=up:active}
+```
+
+### 4. Mounting the CephFS on Client Node
+You can mount CephFS on any node that has already installed with Ceph. To mount CephFS on Client Node Kernel, simply type these commands:
+```
+sudo mkdir /mnt/cephfs
+sudo mount -t ceph node1:6789:/ /mnt/cephfs -o
+name=admin,secret=AQAkf05cLfvFDhAAHPqQXzcxyO9HHW9xZkfnrw==
 ```
