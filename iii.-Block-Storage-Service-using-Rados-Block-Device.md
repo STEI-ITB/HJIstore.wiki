@@ -16,12 +16,12 @@ ceph osd pool set rbd_datapool allow_ec_overwrites true
 ```
 
 ## 2. Creating the Block Device
-1. Once the pools are created, initialize RBD service using the command below:
+Once the pools are created, initialize RBD service using the command below:
 ```
 sudo rbd pool init rbd_pool
 ```
 
-2. Create the Block Device, in this case, the block size is 4 Gigabytes named test_rbd, using the command below:
+Create the Block Device, in this case, the block size is 4 Gigabytes named test_rbd, using the command below:
 ```
 sudo rbd create rbd_pool/test_rbd --size 4G --data-pool rbd_datapool
 ```
@@ -30,9 +30,15 @@ Note : If you are using Erasure Coding, add this syntax :
 rbd feature disable rbd_pool/test_rbd object-map fast-diff deep-flatten
 ```
 
-### 4. Prepare and Mount RBD on Client Node
-rbd map RBDPool/ecrbd --name client.admin -m 10.10.100.1 -k /etc/ceph/ceph.client.admin.keyring
-
+### 3. Preparing and Mounting Block Device on Client Node
+Prepare the Block Device by running the command below :
+```
+rbd map rbd_pool/test_rbd --name client.admin -m 10.10.100.1 -k /etc/ceph/ceph.client.admin.keyring
+```
+Format the recently made Block Device to ext4 :
+```
+mkfs.ext4 -m0 /dev/rbd0
+```
 You can mount CephFS on any node that has already installed with Ceph. To mount CephFS on Client Node Kernel, simply type these commands:
 ```
 sudo mkdir /mnt/cephfs
