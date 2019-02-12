@@ -153,3 +153,64 @@ The output of the command will be something like the following:
         "temp_url_keys": []
  }
 ```
+Generate the secret key :
+```
+sudo radosgw-admin subuser create --uid=admin --subuser=admin:swift --access=full
+```
+The output will be something like the following:
+```
+{
+        "user_id": "admin",
+        "display_name": "First Admin",
+        "email": "",
+        "suspended": 0,
+        "max_buckets": 1000,
+        "subusers": [{
+                "id": "admin:swift",
+                "permissions": "full-control"
+        }],
+        "keys": [{
+                "user": "admin:swift",
+                "access_key": "3Y1LNW4Q6X0Y53A52DET",
+                "secret_key": ""
+        }, {
+                "user": "admin",
+                "access_key": "34G6B7YPAQGAFI5M5WCQ",
+                "secret_key": "4rAW1VSUYHs6tY4aHOmbgtRQzYil14WvqMqPQo6e"
+        }],
+        "swift_keys": [{
+                "user": "admin:swift",
+                "secret_key": "244+fz2gSqoHwR3lYtSbIyomyPHf3i7rgSJrF\/IA"
+        }],
+        "caps": [],
+        "op_mask": "read, write, delete",
+        "default_placement": "",
+        "placement_tags": [],
+        "bucket_quota": {
+                "enabled": false,
+                "max_size_kb": -1,
+                "max_objects": -1
+        },
+        "user_quota": {
+                "enabled": false,
+                "max_size_kb": -1,
+                "max_objects": -1
+        },
+        "temp_url_keys": []
+ }
+```
+To verify, first install swift client :
+```
+sudo apt-get install python-setuptools
+sudo easy_install pip
+sudo pip install --upgrade setuptools
+sudo pip install --upgrade python-swiftclient
+```
+Then execute the following:
+```
+swift -V 1 -A localhost:7480/auth -U admin:swift -K '244+fz2gSqoHwR3lYtSbIyomyPHf3i7rgSJrF/IA' list
+```
+It should output:
+```
+my-new-bucket
+```
