@@ -14,6 +14,6 @@ We're going to deploy a Ceph Cluster using the configuration below :
 <br>node2               10.10.2.101
 <br>node3               10.10.2.102
 
-Tested in ubuntu 16.04
+This wiki is comprised of many sources scattered throughout the internet, especially from the official Ceph and Red Hat Documentations. Tested in ubuntu 16.04
 
 Note : Multiple OSD in one physical hardisk will decrease the performance
