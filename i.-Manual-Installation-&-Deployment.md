@@ -152,35 +152,3 @@ activate the osd
 ```
 sudo ceph-disk activate /dev/hdd1
 ```
-
-## 5. Adding MDS
-1.Create the mds data directory
-```
-mkdir -p /var/lib/ceph/mds/{cluster-name}-{id}
-```
-
-2.Create a keyring
-```
-ceph-authtool --create-keyring /var/lib/ceph/mds/{cluster-name}-{id}/keyring --gen-key -n mds.{id}
-```
-
-3.Import the keyring and set caps
-```
-ceph auth add mds.{id} osd "allow rwx" mds "allow" mon "allow profile mds" -i /var/lib/ceph/mds/{cluster}-{id}/keyring
-```
-
-4.Add to ceph.conf
-```
-[mds.{id}]
-host = {id}
-```
-
-5.Start the daemon the manual way
-```
-ceph-mds --cluster {cluster-name} -i {id} -m {mon-hostname}:{mon-port} [-f]
-```
-
-6.Start the daemon the right way (using ceph.conf entry)
-```
-service ceph start
-```
