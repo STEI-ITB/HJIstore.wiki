@@ -61,5 +61,5 @@ You can mount CephFS on any node that has already installed with Ceph. To mount 
 ```
 sudo mkdir /mnt/cephfs
 sudo mount -t ceph node1:6789:/ /mnt/cephfs -o
-name=admin,secret=AQAkf05cLfvFDhAAHPqQXzcxyO9HHW9xZkfnrw==
+name=admin,secret=<Insert Your Secret Keyring Here>
 ```
