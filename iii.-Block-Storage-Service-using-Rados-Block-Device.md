@@ -27,20 +27,20 @@ sudo rbd create rbd_pool/test_rbd --size 4G --data-pool rbd_datapool
 ```
 Note : If you are using Erasure Coding, add this syntax :
 ```
-rbd feature disable rbd_pool/test_rbd object-map fast-diff deep-flatten
+sudo rbd feature disable rbd_pool/test_rbd object-map fast-diff deep-flatten
 ```
 
 ### 3. Preparing and Mounting Block Device on Client Node
 Prepare the Block Device by running the command below :
 ```
-rbd map rbd_pool/test_rbd --name client.admin -m 10.10.100.1 -k /etc/ceph/ceph.client.admin.keyring
+sudo rbd map rbd_pool/test_rbd --name client.admin -m 10.10.100.1 -k /etc/ceph/ceph.client.admin.keyring
 ```
 Format the recently made Block Device to ext4 :
 ```
-mkfs.ext4 -m0 /dev/rbd0
+sudo mkfs.ext4 -m0 /dev/rbd0
 ```
 Now you can mount the block device by typing these commands:
 ```
 sudo mkdir /mnt/cephrbd/
-mount /dev/rbd0 /mnt/cephrbd/
+sudo mount /dev/rbd0 /mnt/cephrbd/
 ```
