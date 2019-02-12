@@ -7,43 +7,96 @@ Ceph Object Gateway is an object storage interface built on top of librados to p
 
 Ceph Object Storage uses the Ceph Object Gateway daemon (radosgw), which is an HTTP server for interacting with a Ceph Storage Cluster. Since it provides interfaces compatible with OpenStack Swift and Amazon S3, the Ceph Object Gateway has its own user management. Ceph Object Gateway can store data in the same Ceph Storage Cluster used to store data from Ceph Filesystem clients or Ceph Block Device clients. The S3 and Swift APIs share a common namespace, so you may write data with one API and retrieve it with the other.
 
-## 1. Creating Pool
-Create two pools with default settings for use with the RBD, you might run the following commands:
+## 1. Generate Required Keyrings for Gateway
+Create a keyring for the gateway :
 ```
-sudo ceph osd pool create rbd_datapool <pg_num>
-sudo ceph osd pool create rbd_pool <pg_num>
+sudo ceph-authtool --create-keyring /etc/ceph/ceph.client.radosgw.keyring
+sudo chmod +r /etc/ceph/ceph.client.radosgw.keyring
 ```
-Note : Replicated and Erasure Coding both can be implemented for RBD Data pools, while RBD Pools can only use Replicated method. In order to use Erasure Coded pools as RBD data pools, enable overwriting function, which is done as follows:
+Generate a Ceph Object Gateway user name and key for each instance. For exemplary purposes, we will use the name gateway after client.radosgw: 
 ```
-ceph osd pool set rbd_datapool allow_ec_overwrites true
+sudo ceph-authtool /etc/ceph/ceph.client.radosgw.keyring -n client.radosgw.gateway --gen-key
 ```
-
-## 2. Creating the Block Device
-Once the pools are created, initialize RBD service using the command below:
+Add capabilities to the key: 
 ```
-sudo rbd pool init rbd_pool
+sudo ceph-authtool -n client.radosgw.gateway --cap osd 'allow rwx' --cap mon 'allow rwx' /etc/ceph/ceph.client.radosgw.keyring
 ```
-
-Create the Block Device, in this case, the block size is 4 Gigabytes named test_rbd, using the command below:
+Once you have created a keyring and key to enable the Ceph Object Gateway with access to the Ceph Storage Cluster, add the key to your Ceph Storage Cluster. For example: 
 ```
-sudo rbd create rbd_pool/test_rbd --size 4G --data-pool rbd_datapool
-```
-Note : If you are using Erasure Coding, add this syntax :
-```
-sudo rbd feature disable rbd_pool/test_rbd object-map fast-diff deep-flatten
+sudo ceph -k /etc/ceph/ceph.client.admin.keyring auth add client.radosgw.gateway -i /etc/ceph/ceph.client.radosgw.keyring
 ```
 
-### 3. Preparing and Mounting Block Device on Client Node
-Prepare the Block Device by running the command below :
+## 2. Install Rados Object Gateway
+Install the required service by typing the commands below :
 ```
-sudo rbd map rbd_pool/test_rbd --name client.admin -m 10.10.100.1 -k /etc/ceph/ceph.client.admin.keyring
+apt-get install radosgw
+apt-get install radosgw-agent
+systemctl start radosgw
 ```
-Format the recently made Block Device to ext4 :
+
+## 3. Create S3-Compatible User
+Create a S3 User in order to use S3-Compatible functionality by using this command :
 ```
-sudo mkfs.ext4 -m0 /dev/rbd0
+radosgw-admin user create --uid="admin" --display-name="First Admin"
 ```
-Now you can mount the block device by typing these commands:
+The output of the command will be something like the following:
 ```
-sudo mkdir /mnt/cephrbd/
-sudo mount /dev/rbd0 /mnt/cephrbd/
+{
+     "user_id": "admin",
+     "display_name": "First Admin",
+     "email": "",
+     "suspended": 0,
+     "max_buckets": 1000,
+     "auid": 0,
+     "subusers": [],
+     "keys": [
+         {
+             "user": "admin",
+             "access_key": "34G6B7YPAQGAFI5M5WCQ",
+             "secret_key": "4rAW1VSUYHs6tY4aHOmbgtRQzYil14WvqMqPQo6e"
+         }
+     ],
+     "swift_keys": [],
+     "caps": [],
+     "op_mask": "read, write, delete",
+     "default_placement": "",
+     "placement_tags": [],
+     "bucket_quota": {
+         "enabled": false,
+         "check_on_raw": false,
+         "max_size": -1,
+         "max_size_kb": 0,
+         "max_objects": -1
+     },
+     "user_quota": {
+         "enabled": false,
+         "check_on_raw": false,
+         "max_size": -1,
+         "max_size_kb": 0,
+         "max_objects": -1
+     },
+     "temp_url_keys": [],
+     "type": "rgw"
+}
+```
+To verify, write a python script like below :
+```
+import boto.s3.connection
+
+access_key = '34G6B7YPAQGAFI5M5WCQ'
+secret_key = '4rAW1VSUYHs6tY4aHOmbgtRQzYil14WvqMqPQo6e'
+conn = boto.connect_s3(
+         aws_access_key_id=access_key,
+         aws_secret_access_key=secret_key,
+         host='ubuntu-station', port=7480,
+         is_secure=False,
+calling_format=boto.s3.connection.OrdinaryCallingFormat(),
+        )
+
+bucket = conn.create_bucket('test-bucket')
+for bucket in conn.get_all_buckets():
+     print "{name} {created}".format(
+         name=bucket.name,
+         created=bucket.creation_date,
+     )
 ```
