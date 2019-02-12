@@ -1,4 +1,3 @@
-# Building a Cluster
 ## 1. Installing ceph
 
 set up your own proxy (apt proxy, wget proxy, etc)
