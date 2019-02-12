@@ -1,4 +1,4 @@
-# Building SDS Cluster using Ceph Mimic Manually
+# Ceph Cluster
 <br>ceph-admin 
 <br>	|_________ node1: mon1, osd0, osd1, osd3
 <br>	|
