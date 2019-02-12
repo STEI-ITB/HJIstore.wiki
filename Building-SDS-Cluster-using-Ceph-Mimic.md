@@ -1,5 +1,3 @@
-# Ceph Cluster
-
 We're going to deploy a Ceph Cluster using the configuration below :
 
 <br>ceph-admin 
