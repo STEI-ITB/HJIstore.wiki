@@ -1,0 +1,18 @@
+Tested in ubuntu 16.04
+# Ceph cluster
+
+<br>ceph-admin 
+<br>	|_________ node1: mon1, osd0, osd1, osd3
+<br>	|
+<br>	|
+<br>	|_________ node2: osd4, osd5, osd6 
+<br>	|
+<br>	|
+<br>	|_________ node3: osd7, osd8, osd9
+
+<br>host name           IP address
+<br>node1               10.10.2.100
+<br>node2               10.10.2.101
+<br>node3               10.10.2.102
+
+Note : Multiple OSD in one physical hardisk will decrease the performance
