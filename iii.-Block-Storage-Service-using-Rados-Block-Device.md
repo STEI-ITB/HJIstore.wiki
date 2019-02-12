@@ -21,20 +21,18 @@ ceph osd pool set rbd_datapool allow_ec_overwrites true
 sudo rbd pool init rbd_pool
 ```
 
-rbd pool init ec21
-rbd create RBDPool/ecrbd --size 4G --data-pool ec21
-rbd feature disable RBDPool/ecrbd object-map fast-diff deep-flatten
-rbd map RBDPool/ecrbd --name client.admin -m 10.10.100.1 -k
-/etc/ceph/ceph.client.admin.keyring
-
-
-Once a filesystem has been created, your MDS(s) will be able to enter an active state. For example, in a single MDS system:
+2. Create the Block Device, in this case, the block size is 4 Gigabytes named test_rbd, using the command below:
 ```
-ceph mds stat
-cephfs-1/1/1 up {0=a=up:active}
+sudo rbd create rbd_pool/test_rbd --size 4G --data-pool rbd_datapool
+```
+Note : If you are using Erasure Coding, add this syntax :
+```
+rbd feature disable rbd_pool/test_rbd object-map fast-diff deep-flatten
 ```
 
-### 4. Mounting the CephFS on Client Node
+### 4. Prepare and Mount RBD on Client Node
+rbd map RBDPool/ecrbd --name client.admin -m 10.10.100.1 -k /etc/ceph/ceph.client.admin.keyring
+
 You can mount CephFS on any node that has already installed with Ceph. To mount CephFS on Client Node Kernel, simply type these commands:
 ```
 sudo mkdir /mnt/cephfs
