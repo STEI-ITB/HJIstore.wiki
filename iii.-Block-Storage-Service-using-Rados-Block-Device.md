@@ -39,9 +39,8 @@ Format the recently made Block Device to ext4 :
 ```
 mkfs.ext4 -m0 /dev/rbd0
 ```
-You can mount CephFS on any node that has already installed with Ceph. To mount CephFS on Client Node Kernel, simply type these commands:
+Now you can mount the block device by typing these commands:
 ```
-sudo mkdir /mnt/cephfs
-sudo mount -t ceph node1:6789:/ /mnt/cephfs -o
-name=admin,secret=<Insert Your Secret Keyring Here>
+sudo mkdir /mnt/cephrbd/
+mount /dev/rbd0 /mnt/cephrbd/
 ```
