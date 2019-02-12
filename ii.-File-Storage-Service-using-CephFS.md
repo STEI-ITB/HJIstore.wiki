@@ -32,3 +32,18 @@ ceph-mds --cluster {cluster-name} -i {id} -m {mon-hostname}:{mon-port} [-f]
 6.Start the daemon the right way (using ceph.conf entry)
 ```
 service ceph start
+```
+
+## 2. Creating Pool
+Refer to Pools to learn more about managing pools. For example, to create two pools with default settings for use with a filesystem, you might run the following commands:
+```
+sudo ceph osd pool create cephfs_data <pg_num>
+sudo ceph osd pool create cephfs_metadata <pg_num>
+```
+Note : Replicated and Erasure Coding both can be implemented for data pools, while Metadata Pool can only use Replicated method.
+
+## 3. Creating the File System
+Once the pools are created, you may enable the filesystem using the fs new command:
+```
+sudo ceph fs new <fs_name> <metadata> <data>
+```
