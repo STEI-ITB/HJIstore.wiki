@@ -1,4 +1,7 @@
 # Ceph Cluster
+
+We're going to deploy a Ceph Cluster using the configuration below :
+
 <br>ceph-admin 
 <br>	|_________ node1: mon1, osd0, osd1, osd3
 <br>	|
