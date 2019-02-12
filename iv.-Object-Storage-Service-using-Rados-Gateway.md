@@ -29,15 +29,15 @@ sudo ceph -k /etc/ceph/ceph.client.admin.keyring auth add client.radosgw.gateway
 ## 2. Install Rados Object Gateway
 Install the required service by typing the commands below :
 ```
-apt-get install radosgw
-apt-get install radosgw-agent
-systemctl start radosgw
+sudo apt-get install radosgw
+sudo apt-get install radosgw-agent
+sudo systemctl start radosgw
 ```
 
 ## 3. Create S3-Compatible User
 Create a S3 User in order to use S3-Compatible functionality by using this command :
 ```
-radosgw-admin user create --uid="admin" --display-name="First Admin"
+sudo radosgw-admin user create --uid="admin" --display-name="First Admin"
 ```
 The output of the command will be something like the following:
 ```
@@ -79,7 +79,11 @@ The output of the command will be something like the following:
      "type": "rgw"
 }
 ```
-To verify, write a python script like below :
+To verify, first install python-boto package :
+```
+sudo apt-get install python-boto
+```
+Then write and run python script like below :
 ```
 import boto.s3.connection
 
@@ -99,4 +103,53 @@ for bucket in conn.get_all_buckets():
          name=bucket.name,
          created=bucket.creation_date,
      )
+```
+If everything is running correctly, there will be output like below:
+```
+test-bucket 2019-02-16T17:09:10.000Z
+```
+
+## 4. Create Swift-Compatible User
+Create a Swift User in order to use Swift-Compatible functionality by using this command :
+```
+sudo radosgw-admin subuser create --uid=admin --subuser=admin:swift --access=full
+```
+The output of the command will be something like the following:
+```
+{
+        "user_id": "admin",
+        "display_name": "First Admin",
+        "email": "",
+        "suspended": 0,
+        "max_buckets": 1000,
+        "subusers": [{
+                "id": "admin:swift",
+                "permissions": "full-control"
+        }],
+        "keys": [{
+                "user": "admin:swift",
+                "access_key": "3Y1LNW4Q6X0Y53A52DET",
+                "secret_key": ""
+        }, {
+                "user": "admin",
+                "access_key": "34G6B7YPAQGAFI5M5WCQ",
+                "secret_key": "4rAW1VSUYHs6tY4aHOmbgtRQzYil14WvqMqPQo6e"
+        }],
+        "swift_keys": [],
+        "caps": [],
+        "op_mask": "read, write, delete",
+        "default_placement": "",
+        "placement_tags": [],
+        "bucket_quota": {
+                "enabled": false,
+                "max_size_kb": -1,
+                "max_objects": -1
+        },
+        "user_quota": {
+                "enabled": false,
+                "max_size_kb": -1,
+                "max_objects": -1
+        },
+        "temp_url_keys": []
+ }
 ```
