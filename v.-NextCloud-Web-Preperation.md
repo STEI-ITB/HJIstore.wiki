@@ -59,3 +59,36 @@ Now restart Apache:
 ```
 sudo service apache2 restart
 ```
+
+## 2. Installation Wizard
+
+Nextcloud might confuses you with their mysql user system, so it's best to manually set the database before starting the installation wizard. First, start MariaDB:
+```
+sudo mysql
+```
+
+Make a database called `nextcloud`:
+```
+CREATE DATABASE nextcloud;
+```
+
+Create a user called `admin` and grant all privileges to your recently made database:
+```
+CREATE USER 'admin'@'localhost'
+GRANT ALL PRIVILEGES ON NEXTCLOUD.* to 'admin'@'localhost' identified by 'password';
+```
+
+Access `http://<Nextcloud Server IP>/` at your browser to start the installation wizard. Insert the configurations like below:
+```
+Admin Section
+Username -> admin
+Password -> password
+
+MySQL Section
+Username -> admin
+Password -> password
+database -> nextcloud
+host -> localhost
+```
+
+Then click `Finish`
