@@ -1,6 +1,6 @@
 We're going to use NextCloud as a Web Storage Service to serve the Clients.
 
-[How to install NextCloud]
+## 1. NextCloud Installation
 
 Install all required packages:
 ```
