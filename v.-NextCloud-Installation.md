@@ -1,5 +1,7 @@
 We're going to use NextCloud as a Web Storage Service to serve the Clients.
 
+[How to install NextCloud]
+
 Install all required packages:
 ```
 sudo apt install apache2 mariadb-server libapache2-mod-php7.0
@@ -21,6 +23,9 @@ mv nextcloud/ /var/www/nextcloud
 Create a new Apache2 site configuration on `/etc/apache2/sites-available/nextcloud.conf`:
 ```
 Alias /nextcloud "/var/www/nextcloud/"
+<VirtualHost *:80>
+  DocumentRoot /var/www/nextcloud/
+  ServerName  localhost
 
 <Directory /var/www/nextcloud/>
   Options +FollowSymlinks
@@ -34,4 +39,23 @@ Alias /nextcloud "/var/www/nextcloud/"
  SetEnv HTTP_HOME /var/www/nextcloud
 
 </Directory>
+</VirtualHost>
+```
+
+Enable the new created site:
+```
+a2ensite nextcloud.conf
+```
+
+Enable several Apache modules:
+```
+a2enmod rewrite
+a2enmod env
+a2enmod dir
+a2enmod mime
+```
+
+Now restart Apache:
+```
+sudo service apache2 restart
 ```
