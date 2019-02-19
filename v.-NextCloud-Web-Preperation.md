@@ -18,6 +18,7 @@ Unzip and move the Nextcloud files to `/var/www/` directory:
 ```
 unzip nextcloud-15.0.4.zip
 mv nextcloud/ /var/www/nextcloud
+chown -R www-data:www-data /var/www/nextcloud
 ```
 
 Create a new Apache2 site configuration on `/etc/apache2/sites-available/nextcloud.conf`:
