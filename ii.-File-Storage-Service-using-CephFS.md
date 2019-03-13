@@ -70,7 +70,7 @@ One of problem I found when trying to mount Ceph FS, it doesn't respond for a wh
 libceph: mon0 10.10.100.1:6789 feature set mismatch, my xxxxxxx < server's xxxxxxx, missing 400000000000000
 ```
 
-According to this page, the problem occur because of usage of linux kernel that are missing some features required in cluster. So either you would have to upgrade your kernel, or set tunables settings to legacy :
+According to [this site](http://cephnotes.ksperis.com/blog/2014/01/21/feature-set-mismatch-error-on-ceph-kernel-client), the problem occur because of usage of linux kernel that are missing some features required in cluster. So either you would have to upgrade your kernel, or set tunables settings to legacy :
 ```
 ceph osd crush tunables legacy
 ```
