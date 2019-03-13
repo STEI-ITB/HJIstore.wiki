@@ -63,3 +63,10 @@ sudo mkdir /mnt/cephfs
 sudo mount -t ceph node1:6789:/ /mnt/cephfs -o
 name=admin,secret=<Insert Your Secret Keyring Here>
 ```
+
+### Note :
+One of problem I found when trying to mount Ceph FS, it doesn't respond for a while, then outputs `mount error 110 = Connection timed out`. After checking `/var/log/syslog/` we may find output below :
+```libceph: mon0 10.10.100.1:6789 feature set mismatch, my xxxxxxx < server's xxxxxxx, missing 400000000000000```
+
+According to this page, the problem occur because of usage of linux kernel that are missing some features required in cluster. So either you would have to upgrade your kernel, or set tunables settings to legacy :
+```ceph osd crush tunables legacy```
