@@ -65,7 +65,7 @@ name=admin,secret=<Insert Your Secret Keyring Here>
 ```
 
 ### Note :
-One of problem I found when trying to mount Ceph FS, it doesn't respond for a while, then outputs `mount error 110 = Connection timed out`. After checking `/var/log/syslog/` we may find output below :
+One of problem I found when trying to mount Ceph FS, it didn't respond for a while, then outputs `mount error 110 = Connection timed out`. After checking `/var/log/syslog/` we may find output below :
 ```
 libceph: mon0 10.10.100.1:6789 feature set mismatch, my xxxxxxx < server's xxxxxxx, missing 400000000000000
 ```
