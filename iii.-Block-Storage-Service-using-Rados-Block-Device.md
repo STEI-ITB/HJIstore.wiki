@@ -45,7 +45,7 @@ sudo mkdir /mnt/cephrbd/
 sudo mount /dev/rbd0 /mnt/cephrbd/
 ```
 
-Note : If you're getting this message below, try to disable features that isn't supported by the kernel.
+Note : If you're getting this message below, try to disable features that aren't supported by the kernel.
 ```
 # rbd map rbd/test
 rbd: sysfs write failed
