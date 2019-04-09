@@ -44,3 +44,14 @@ Now you can mount the block device by typing these commands:
 sudo mkdir /mnt/cephrbd/
 sudo mount /dev/rbd0 /mnt/cephrbd/
 ```
+
+Note : If you're getting this message below, try to disable features that isn't supported by the kernel.
+```
+# rbd map rbd/test
+rbd: sysfs write failed
+RBD image feature set mismatch. You can disable features unsupported by the kernel with "rbd feature disable rbd_test object-map fast-diff deep-flatten".
+In some cases useful info is found in syslog - try "dmesg | tail".
+rbd: map failed: (6) No such device or address
+
+# rbd feature disable rbd_test object-map fast-diff deep-flatten exclusive-lock
+```
